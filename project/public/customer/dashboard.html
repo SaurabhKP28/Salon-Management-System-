@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard - Elite Salon</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>Elite Salon</h2>
+                <p class="user-welcome">Welcome, <span id="userName">Customer</span></p>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="menu-item active" data-page="home">
+                    <span class="menu-icon">🏠</span>
+                    <span>Home</span>
+                </li>
+                <li class="menu-item" data-page="services">
+                    <span class="menu-icon">✨</span>
+                    <span>Services</span>
+                </li>
+                <li class="menu-item" data-page="staff">
+                    <span class="menu-icon">👥</span>
+                    <span>Staff</span>
+                </li>
+                <li class="menu-item" data-page="booking">
+                    <span class="menu-icon">📅</span>
+                    <span>Book Appointment</span>
+                </li>
+                <li class="menu-item" data-page="appointments">
+                    <span class="menu-icon">📋</span>
+                    <span>My Appointments</span>
+                </li>
+                <li class="menu-item" data-page="profile">
+                    <span class="menu-icon">👤</span>
+                    <span>Profile</span>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <!-- Admin Button (hidden by default) -->
+                <div class="admin-button-container" id="adminButtonContainer" style="display: none;">
+                    <a href="/admin/dashboard.html" class="btn btn-primary btn-sm">Admin Panel</a>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Home Page -->
+            <div class="page active" id="homePage">
+                <div class="page-header">
+                    <h1>Welcome to Elite Salon</h1>
+                    <p>Your destination for premium beauty and wellness services</p>
+                </div>
+                
+                <!-- Recent Appointments -->
+                <section class="dashboard-section">
+                    <h2>Recent Appointments</h2>
+                    <div id="recentAppointments">
+                        <!-- Recent appointments will be loaded here -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Services Page -->
+            <div class="page" id="servicesPage" style="display: none;">
+                <div class="page-header">
+                    <h1>Our Services</h1>
+                    <p>Discover our premium beauty and wellness treatments</p>
+                </div>
+                
+                <div class="services-grid" id="customerServicesGrid">
+                    <!-- Services will be loaded here -->
+                </div>
+                
+                <div class="empty-state" id="customerServicesEmpty" style="display: none;">
+                    <h3>No services available yet</h3>
+                    <p>Please check back later for our amazing services!</p>
+                </div>
+            </div>
+
+            <!-- Staff Page -->
+            <div class="page" id="staffPage" style="display: none;">
+                <div class="page-header">
+                    <h1>Meet Our Team</h1>
+                    <p>Our skilled professionals are here to serve you</p>
+                </div>
+                
+                <div class="staff-grid" id="customerStaffGrid">
+                    <!-- Staff will be loaded here -->
+                </div>
+                
+                <div class="empty-state" id="customerStaffEmpty" style="display: none;">
+                    <h3>Our team is expanding</h3>
+                    <p>Stay tuned to meet our amazing professionals!</p>
+                </div>
+            </div>
+
+            <!-- Booking Page -->
+            <div class="page" id="bookingPage" style="display: none;">
+                <div class="page-header">
+                    <h1>Book Appointment</h1>
+                    <p>Schedule your next beauty session</p>
+                </div>
+                
+                <div class="booking-wizard">
+                    <div class="booking-steps">
+                        <div class="step active" data-step="1">
+                            <span class="step-number">1</span>
+                            <span class="step-title">Service</span>
+                        </div>
+                        <div class="step" data-step="2">
+                            <span class="step-number">2</span>
+                            <span class="step-title">Staff & Date</span>
+                        </div>
+                        <div class="step" data-step="3">
+                            <span class="step-number">3</span>
+                            <span class="step-title">Time</span>
+                        </div>
+                        <div class="step" data-step="4">
+                            <span class="step-number">4</span>
+                            <span class="step-title">Payment</span>
+                        </div>
+                    </div>
+
+                    <div class="booking-content">
+                        <!-- Step 1: Service Selection -->
+                        <div class="booking-step active" id="step1">
+                            <h3>Select Service</h3>
+                            <div class="services-selection" id="bookingServicesGrid">
+                                <!-- Services for booking will be loaded here -->
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Staff & Date Selection -->
+                        <div class="booking-step" id="step2">
+                            <h3>Select Staff & Date</h3>
+                            <div class="staff-date-selection">
+                                <div class="staff-selection" id="bookingStaffGrid">
+                                    <!-- Staff for booking will be loaded here -->
+                                </div>
+                                <div class="date-selection">
+                                    <label for="appointmentDate">Select Date:</label>
+                                    <input type="date" id="appointmentDate" min="">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Time Selection -->
+                        <div class="booking-step" id="step3">
+                            <h3>Available Time Slots</h3>
+                            <div class="time-slots" id="timeSlots">
+                                <!-- Available time slots will be loaded here -->
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Payment -->
+                        <div class="booking-step" id="step4">
+                            <h3>Booking Summary & Payment</h3>
+                            <div class="booking-summary">
+                                <div class="summary-details">
+                                    <div class="summary-item">
+                                        <span>Service:</span>
+                                        <span id="summaryService">-</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span>Staff:</span>
+                                        <span id="summaryStaff">-</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span>Date:</span>
+                                        <span id="summaryDate">-</span>
+                                    </div>
+                                    <div class="summary-item">
+                                        <span>Time:</span>
+                                        <span id="summaryTime">-</span>
+                                    </div>
+                                    <div class="summary-item total">
+                                        <span>Total Amount:</span>
+                                        <span id="summaryTotal">₹0</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary btn-full" id="proceedPayment">Proceed to Payment</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="booking-navigation">
+                        <button class="btn btn-secondary" id="prevStep" style="display: none;">Previous</button>
+                        <button class="btn btn-primary" id="nextStep">Next</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appointments Page -->
+            <div class="page" id="appointmentsPage" style="display: none;">
+                <div class="page-header">
+                    <h1>My Appointments</h1>
+                    <p>View and manage your appointments</p>
+                </div>
+                
+                <div class="appointments-filters">
+                    <select id="appointmentStatusFilter">
+                        <option value="">All Appointments</option>
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                
+                <div class="appointments-list" id="appointmentsList">
+                    <!-- Appointments will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Profile Page -->
+            <div class="page" id="profilePage" style="display: none;">
+                <div class="page-header">
+                    <h1>My Profile</h1>
+                    <p>Manage your account information</p>
+                </div>
+                
+                <div class="profile-form-container">
+                    <form class="profile-form" id="profileForm">
+                        <div class="form-group">
+                            <label for="profileName">Full Name</label>
+                            <input type="text" id="profileName" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="profileEmail">Email Address</label>
+                            <input type="email" id="profileEmail" name="email" readonly>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="profileMobile">Mobile Number</label>
+                            <input type="tel" id="profileMobile" name="mobile_number">
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="profileCity">City</label>
+                                <input type="text" id="profileCity" name="city">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="profileApartment">Apartment Number</label>
+                                <input type="text" id="profileApartment" name="apartment_number">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="profileAddress">Address</label>
+                            <textarea id="profileAddress" name="address" rows="3"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Review Modal -->
+    <div class="modal" id="reviewModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Leave a Review</h3>
+                <span class="modal-close">&times;</span>
+            </div>
+            <form class="review-form" id="reviewForm">
+                <input type="hidden" id="reviewAppointmentId">
+                
+                <div class="form-group">
+                    <label>Rating</label>
+                    <div class="rating-input">
+                        <span class="star" data-rating="1">⭐</span>
+                        <span class="star" data-rating="2">⭐</span>
+                        <span class="star" data-rating="3">⭐</span>
+                        <span class="star" data-rating="4">⭐</span>
+                        <span class="star" data-rating="5">⭐</span>
+                    </div>
+                    <input type="hidden" id="reviewRating" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="reviewComment">Comment (Optional)</label>
+                    <textarea id="reviewComment" name="comment" rows="4"></textarea>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeReviewModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Submit Review</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+    <script src="../js/customer-dashboard.js"></script>
+</body>
+</html>

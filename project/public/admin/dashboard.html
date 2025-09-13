@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Elite Salon</title>
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/admin-dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>Elite Salon</h2>
+                <p class="user-welcome">Welcome Admin</p>
+            </div>
+            
+            <ul class="sidebar-menu">
+                <li class="menu-item active" data-page="overview">
+                    <span class="menu-icon">📊</span>
+                    <span>Overview</span>
+                </li>
+                <li class="menu-item" data-page="services">
+                    <span class="menu-icon">✨</span>
+                    <span>Manage Services</span>
+                </li>
+                <li class="menu-item" data-page="staff">
+                    <span class="menu-icon">👥</span>
+                    <span>Manage Staff</span>
+                </li>
+                <li class="menu-item" data-page="appointments">
+                    <span class="menu-icon">📅</span>
+                    <span>Appointments</span>
+                </li>
+                <li class="menu-item" data-page="customers">
+                    <span class="menu-icon">👤</span>
+                    <span>Customers</span>
+                </li>
+                <li class="menu-item" data-page="reviews">
+                    <span class="menu-icon">⭐</span>
+                    <span>Reviews</span>
+                </li>
+            </ul>
+            
+            <div class="sidebar-footer">
+                <!--
+                <a href="../customer/dashboard.html" class="btn btn-secondary btn-sm">View Website</a>
+            -->
+                <button class="btn btn-outline btn-sm" onclick="logout()">Logout</button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Overview Page -->
+            <div class="page active" id="overviewPage">
+                <div class="page-header">
+                    <h1>Dashboard Overview</h1>
+                    <p>Monitor your salon's performance</p>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-content">
+                            <h3 id="monthlyRevenue">₹0</h3>
+                            <p>Monthly Revenue</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">📅</div>
+                        <div class="stat-content">
+                            <h3 id="totalAppointments">0</h3>
+                            <p>Total Appointments</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-content">
+                            <h3 id="totalCustomers">0</h3>
+                            <p>Total Customers</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-content">
+                            <h3 id="avgRating">0.0</h3>
+                            <p>Average Rating</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="overview-content">
+                    <div class="recent-appointments">
+                        <h2>Recent Appointments</h2>
+                        <div class="appointments-list" id="overviewAppointments">
+                            <!-- Recent appointments will be loaded here -->
+                        </div>
+                    </div>
+
+                    <div class="recent-reviews">
+                        <h2>Recent Reviews</h2>
+                        <div class="reviews-list" id="overviewReviews">
+                            <!-- Recent reviews will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Services Page -->
+            <div class="page" id="servicesPage" style="display: none;">
+                <div class="page-header">
+                    <h1>Manage Services</h1>
+                    <p>Manage your salon services</p>
+                    <button class="btn btn-primary" id="addServiceBtn">Add New Service</button>
+                </div>
+                
+                <div class="services-grid" id="adminServicesGrid">
+                    <!-- Services will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Staff Page -->
+            <div class="page" id="staffPage" style="display: none;">
+                <div class="page-header">
+                    <h1>Manage Staff</h1>
+                    <p>Manage your team members</p>
+                    <button class="btn btn-primary" id="addStaffBtn">Add New Staff</button>
+                </div>
+                
+                <div class="staff-grid" id="adminStaffGrid">
+                    <!-- Staff will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Appointments Page -->
+            <div class="page" id="appointmentsPage" style="display: none;">
+                <div class="page-header">
+                    <h1>Appointments Management</h1>
+                    <p>View and manage all appointments</p>
+                </div>
+                
+                <div class="appointments-filters">
+                    <select id="appointmentStatusFilter">
+                        <option value="">All Status</option>
+                        <option value="pending">Pending</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="completed">Completed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                
+                <div class="data-table">
+                    <table id="appointmentsTable">
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Service</th>
+                                <th>Staff</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointmentsTableBody">
+                            <!-- Appointments will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Customers Page -->
+            <div class="page" id="customersPage" style="display: none;">
+                <div class="page-header">
+                    <h1>Customer Management</h1>
+                    <p>View and manage customers</p>
+                </div>
+                
+                <div class="customers-filters">
+                    <input type="text" id="customerSearchInput" placeholder="Search by name or email...">
+                </div>
+                
+                <div class="data-table">
+                    <table id="customersTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>City</th>
+                                <th>Total Appointments</th>
+                                <th>Total Spent</th>
+                                <th>Joined</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customersTableBody">
+                            <!-- Customers will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Reviews Page -->
+            <div class="page" id="reviewsPage" style="display: none;">
+                <div class="page-header">
+                    <h1>Review Management</h1>
+                    <p>View and respond to customer reviews</p>
+                </div>
+                
+                <div class="reviews-list" id="reviewsList">
+                    <!-- Reviews will be loaded here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Service Modal -->
+    <div class="modal" id="serviceModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="serviceModalTitle">Add Service</h3>
+                <span class="modal-close">&times;</span>
+            </div>
+            <form class="service-form" id="serviceForm">
+                <input type="hidden" id="serviceId">
+                
+                <div class="form-group">
+                    <label for="serviceName">Service Name</label>
+                    <input type="text" id="serviceName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="serviceDescription">Description</label>
+                    <textarea id="serviceDescription" rows="3"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="servicePrice">Price (₹)</label>
+                        <input type="number" id="servicePrice" step="0.01" min="0" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="serviceDuration">Duration (minutes)</label>
+                        <input type="number" id="serviceDuration" min="1" required>
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeServiceModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Service</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Staff Modal -->
+    <div class="modal" id="staffModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="staffModalTitle">Add Staff</h3>
+                <span class="modal-close">&times;</span>
+            </div>
+            <form class="staff-form" id="staffForm">
+                <input type="hidden" id="staffId">
+                
+                <div class="form-group">
+                    <label for="staffName">Staff Name</label>
+                    <input type="text" id="staffName" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="staffSpecialization">Specialization</label>
+                    <input type="text" id="staffSpecialization">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="staffExperience">Experience (years)</label>
+                        <input type="number" id="staffExperience" min="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="staffPhoto">Photo URL</label>
+                        <input type="url" id="staffPhoto">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Available Days</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" value="Monday"> Monday</label>
+                        <label><input type="checkbox" value="Tuesday"> Tuesday</label>
+                        <label><input type="checkbox" value="Wednesday"> Wednesday</label>
+                        <label><input type="checkbox" value="Thursday"> Thursday</label>
+                        <label><input type="checkbox" value="Friday"> Friday</label>
+                        <label><input type="checkbox" value="Saturday"> Saturday</label>
+                        <label><input type="checkbox" value="Sunday"> Sunday</label>
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeStaffModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Staff</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Review Reply Modal -->
+    <div class="modal" id="reviewReplyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Reply to Review</h3>
+                <span class="modal-close">&times;</span>
+            </div>
+            <form class="review-reply-form" id="reviewReplyForm">
+                <input type="hidden" id="reviewReplyId">
+                
+                <div class="form-group">
+                    <label for="adminReply">Your Reply</label>
+                    <textarea id="adminReply" rows="4" required></textarea>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeReviewReplyModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Send Reply</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+    <script src="../js/admin-dashboard.js"></script>
+</body>
+</html>

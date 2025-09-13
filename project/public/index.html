@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Salon - Premium Beauty Services</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>Elite Salon</h2>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item">
+                    <a href="#home" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#services" class="nav-link">Services</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#staff" class="nav-link">Staff</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#about" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="login.html" class="nav-link">Login</a>
+                </li>
+                <li class="nav-item">
+                    <a href="signup.html" class="nav-link btn-signup">Sign Up</a>
+                </li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admin Button (hidden by default) -->
+    <div class="admin-button-container" id="adminButtonContainer" style="display: none;">
+        <a href="admin/dashboard.html" class="admin-button">Admin Panel</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Premium Beauty & Wellness</h1>
+            <p class="hero-subtitle">Experience luxury treatments with our expert team</p>
+            <div class="hero-buttons">
+                <a href="#services" class="btn btn-primary">Our Services</a>
+                <a href="signup.html" class="btn btn-secondary">Book Now</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.pexels.com/photos/3993449/pexels-photo-3993449.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Salon Interior">
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Services</h2>
+                <p>Discover our range of premium beauty and wellness treatments</p>
+            </div>
+            <div class="services-grid" id="servicesGrid">
+                <!-- Services will be loaded dynamically -->
+            </div>
+            <div class="empty-state" id="servicesEmpty" style="display: none;">
+                <div class="empty-state-content">
+                    <h3>No services available yet</h3>
+                    <p>Please check back later for our amazing services!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Staff Section -->
+    <section id="staff" class="staff">
+        <div class="container">
+            <div class="section-header">
+                <h2>Meet Our Team</h2>
+                <p>Our skilled professionals are here to serve you</p>
+            </div>
+            <div class="staff-grid" id="staffGrid">
+                <!-- Staff will be loaded dynamically -->
+            </div>
+            <div class="empty-state" id="staffEmpty" style="display: none;">
+                <div class="empty-state-content">
+                    <h3>Our team is expanding</h3>
+                    <p>Stay tuned to meet our amazing professionals!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About Elite Salon</h2>
+                    <p>Since our establishment, Elite Salon has been committed to providing exceptional beauty and wellness services. Our team of experienced professionals uses the latest techniques and premium products to ensure you receive the best care possible.</p>
+                    <p>We believe in creating a relaxing and luxurious environment where you can unwind and be pampered. From haircuts and styling to spa treatments and beauty services, we offer everything you need to look and feel your best.</p>
+                    <div class="about-features">
+                        <div class="feature">
+                            <h4>Expert Team</h4>
+                            <p>Highly skilled professionals with years of experience</p>
+                        </div>
+                        <div class="feature">
+                            <h4>Premium Products</h4>
+                            <p>Only the finest products for your beauty treatments</p>
+                        </div>
+                        <div class="feature">
+                            <h4>Relaxing Environment</h4>
+                            <p>Peaceful ambiance designed for your comfort</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.pexels.com/photos/3992874/pexels-photo-3992874.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Salon Team">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Elite Salon</h3>
+                    <p>Your destination for premium beauty and wellness services.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#staff">Staff</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p>📧 info@elitesalon.com</p>
+                    <p>📞 +1 (555) 123-4567</p>
+                    <p>📍 123 Beauty Street, City</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Elite Salon. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.socket.io/4.7.4/socket.io.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
